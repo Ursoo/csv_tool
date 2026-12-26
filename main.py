@@ -1,26 +1,15 @@
-import csv
-from database_connector import DatabaseConnector
+from database_reader import DatabaseReader
+from database_writer import DatabaseWriter
+from csv_handler import CSVHandler
 
 
 def main():
-    path_to_file = "./source_file.csv"
-
-    row_list = []
-
-    with open(path_to_file, "r") as f:
-        reader = csv.DictReader(f)
-
-        for row in reader:
-            row_list.append(row)
-
-   # print(row_list)
-
-    connector = DatabaseConnector()
-    metadata = connector.read_from_db()
+    csv_handler = CSVHandler()
+    print(csv_handler.read_csv())
+    reader = DatabaseReader()
+    metadata = reader.get_metadata("orders")
     print(metadata)
 
 
-
-    
 if __name__ == "__main__":
     main()
