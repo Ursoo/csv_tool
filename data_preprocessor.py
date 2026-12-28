@@ -4,28 +4,25 @@ class DataPreprocessor:
         self.csv_data = csv_data
 
     def validate_data(self):
-        if self._check_columns():
-            print("ok")
-        else:
-            print("nok")
+        csv_header = list(self.csv_data[0].keys())
 
-    def _check_columns(self):
+    def _check_columns(self, header):
         
-        if len(self.csv_data[0].keys()) != len(self.metadata):
+        if len(header) != len(self.metadata):
             return False
         
-        keys_as_list = list(self.csv_data[0].keys())
-        
         for column in self.metadata:
-            if column[0] != keys_as_list[column[3] - 1]:
+            if column["column_name"] != header[column["ordinal_position"] - 1]:
                 return False
             
         return True
 
-    def _validate_types(self):
-        pass
+    def _validate_type(self, column_type, value_type):
+        if column_type != value_type:
+            return False
+        return True
 
-    def _check_nullables(self):
+    def _check_nullable(self):
         pass
 
     def _write_log_data(self):

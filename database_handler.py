@@ -14,7 +14,7 @@ class DatabaseHandler:
                                      password=os.getenv("DB_PASSWORD"))
         self.cursor = self.conn.cursor()
 
-    def get_metadata(self, table_name: str) -> list[tuple]:
+    def get_metadata(self, table_name: str):
             columns_to_fetch = "SELECT c.column_name, c.data_type, c.is_nullable, c.ordinal_position, c.character_maximum_length, c.numeric_precision "
             table = "FROM information_schema.columns AS c "
             condition = f"WHERE c.table_name = '{table_name}';"
@@ -22,8 +22,20 @@ class DatabaseHandler:
     
             self.cursor.execute(query)
             metadata = self.cursor.fetchall()
+            metadata = [self._tuple_to_dict(elem) for elem in metadata]
 
             return metadata
 
     def close_connection(self):
         self.conn.close
+
+    def _tuple_to_dict(self, tup ):
+         return {
+              "column_name": tup[0],
+              "data_type": tup[1],
+              "is_nullable": tup[2],
+              "ordinal_position": tup[3],
+              "max_length": tup[4],
+              "numeric_precision": tup[5]
+         }
+         
