@@ -1,4 +1,7 @@
 customer,quantity,unit_price,order_date,city
+Summit Retail,18,32.75,2026-02-05,Sofia
+Pinecrest Ltd,six,14.20,2026-02-06,Plovdiv
+Riverstone Co,21,8.50,2026-02-08,Varna
 Northstar Ltd,12,19.95,2026-01-04,Sofia
 Blue Oak Co,8,42.5,2026-01-05,Plovdiv
 Cedar Works,15,7.25,2026-01-07,Varna
@@ -15,3 +18,4 @@ Bright Path,7,54.1,2026-01-20,
 Orion Goods,0,0.0,2026-01-22,Sofia
 Westward,-3,21.8,2026-02-01,Plovdiv
 ,4,18.6,2026-02-03,Varna
+

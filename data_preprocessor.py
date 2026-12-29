@@ -17,6 +17,9 @@ class DataPreprocessor:
             
         return True
 
+    def get_columns(self):
+        return list(self.csv_data[0].keys())
+
     def _validate_type(self, column_type, value_type):
         if column_type != value_type:
             return False
